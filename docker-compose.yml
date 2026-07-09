@@ -1,0 +1,8 @@
+services:
+  refurb-bot:
+    build: .
+    container_name: apple-refurbished-hunter
+    env_file: .env
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

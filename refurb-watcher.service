@@ -1,0 +1,11 @@
+[Unit]
+Description=Apple refurbished Mac watcher (48GB+ RAM Slack alert)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# 배포 경로에 맞게 수정
+WorkingDirectory=/opt/apple-refurbished-hunter
+EnvironmentFile=/opt/apple-refurbished-hunter/.env
+ExecStart=/usr/bin/python3 /opt/apple-refurbished-hunter/refurb_watcher.py

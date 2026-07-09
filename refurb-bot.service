@@ -1,0 +1,15 @@
+[Unit]
+Description=Apple refurbished Mac Slack bot (interactive, Socket Mode)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+# 배포 경로에 맞게 수정
+WorkingDirectory=/opt/apple-refurbished-hunter
+EnvironmentFile=/opt/apple-refurbished-hunter/.env
+ExecStart=/opt/apple-refurbished-hunter/venv/bin/python /opt/apple-refurbished-hunter/bot.py
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
