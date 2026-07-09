@@ -1,6 +1,6 @@
 # apple-refurbished-hunter
 
-Apple 한국 리퍼비시 Mac 페이지([https://www.apple.com/kr/shop/refurbished/mac)를](https://www.apple.com/kr/shop/refurbished/mac)를) 25분마다 확인해서, 램/가격 조건에 맞는 제품이 새로 올라오면 Slack으로 알리는 봇입니다. 페이지에 내장된 `window.REFURB_GRID_BOOTSTRAP` JSON을 파싱하므로 브라우저 렌더링 없이 HTTP 요청 한 번으로 동작합니다.
+Apple 한국 리퍼비시 Mac 페이지([https://www.apple.com/kr/shop/refurbished/mac)를](https://www.apple.com/kr/shop/refurbished/mac)를) 20분마다 확인해서, 램/가격 조건에 맞는 제품이 새로 올라오면 Slack으로 알리는 봇입니다. 페이지에 내장된 `window.REFURB_GRID_BOOTSTRAP` JSON을 파싱하므로 브라우저 렌더링 없이 HTTP 요청 한 번으로 동작합니다.
 
 두 가지 실행 모드가 있습니다.
 
@@ -57,7 +57,7 @@ sudo systemctl enable --now refurb-watcher.timer
 cron을 선호하면 타이머 대신:
 
 ```cron
-*/25 * * * * cd /opt/apple-refurbished-hunter && set -a && . ./.env && set +a && /usr/bin/python3 refurb_watcher.py >> watcher.log 2>&1
+*/20 * * * * cd /opt/apple-refurbished-hunter && set -a && . ./.env && set +a && /usr/bin/python3 refurb_watcher.py >> watcher.log 2>&1
 ```
 
 ## 상태 파일
