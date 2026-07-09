@@ -5,7 +5,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY refurb_watcher.py bot.py .
 
-ENV CONFIG_FILE=/data/config.json \
+ENV PYTHONUNBUFFERED=1 \
+    CONFIG_FILE=/data/config.json \
     STATE_FILE=/data/seen_products.json
 
 VOLUME /data

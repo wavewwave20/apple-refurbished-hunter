@@ -212,6 +212,12 @@ def on_message(event, say, client):
 
 
 def main():
+    import logging
+
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+    )
+    print(f"시작 — {config_summary(load_config())}")
     threading.Thread(target=poll_loop, args=(app.client,), daemon=True).start()
     SocketModeHandler(app, os.environ["SLACK_APP_TOKEN"]).start()
 
