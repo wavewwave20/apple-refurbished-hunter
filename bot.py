@@ -158,6 +158,16 @@ HELP_TEXT = (
 def handle_command(text, client):
     text = re.sub(r"<@[A-Z0-9]+>", "", text).strip()  # 멘션 제거
 
+    if text == "" or text in ("안녕", "하이", "hi", "hello"):
+        return (
+            ":wave: 안녕하세요! Apple 리퍼비시 Mac 헌터입니다.\n"
+            f"{CHECK_INTERVAL_SEC // 60}분마다 "
+            "<https://www.apple.com/kr/shop/refurbished/mac|리퍼비시 스토어>를 확인해서 "
+            "조건에 맞는 제품이 새로 올라오면 알려드려요.\n"
+            f"{config_summary(load_config())}\n\n"
+            f"{HELP_TEXT}"
+        )
+
     if text in ("도움말", "help", "?"):
         return HELP_TEXT
 
